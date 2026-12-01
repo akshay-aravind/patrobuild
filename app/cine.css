@@ -1,0 +1,106 @@
+/* ───────── "Heavy Light": cinematic monochrome photography with a warm light leak ───────── */
+
+.cine {
+  isolation: isolate;
+  background: #0d0f0e;
+}
+.cine .cine-img img {
+  filter: grayscale(1) contrast(1.28) brightness(0.72);
+}
+/* warm light shaft from the upper corner */
+.cine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 75% at 88% -8%, rgb(255 140 70 / 0.95) 0%, rgb(231 107 53 / 0.55) 28%, rgb(231 107 53 / 0) 62%),
+    linear-gradient(115deg, transparent 38%, rgb(255 150 80 / 0.28) 48%, transparent 58%);
+  mix-blend-mode: normal;
+  opacity: 0.5;
+}
+.cine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 50%, transparent 40%, rgb(8 9 9 / 0.65) 100%),
+    radial-gradient(70% 55% at 90% 0%, rgb(231 107 53 / 0.38), transparent 70%);
+  mix-blend-mode: normal;
+}
+/* the light leak on the opposite side, for variation */
+.cine.cine-left::before {
+  background:
+    radial-gradient(90% 75% at 8% -8%, rgb(255 140 70 / 0.95) 0%, rgb(231 107 53 / 0.55) 28%, rgb(231 107 53 / 0) 62%),
+    linear-gradient(245deg, transparent 38%, rgb(255 150 80 / 0.28) 48%, transparent 58%);
+}
+.cine.cine-left::after {
+  background:
+    radial-gradient(120% 100% at 50% 50%, transparent 40%, rgb(8 9 9 / 0.65) 100%),
+    radial-gradient(70% 55% at 10% 0%, rgb(231 107 53 / 0.38), transparent 70%);
+}
+.cine.cine-low::before {
+  background:
+    radial-gradient(80% 70% at 50% 108%, rgb(255 140 70 / 0.9) 0%, rgb(231 107 53 / 0.45) 30%, transparent 62%);
+}
+.cine.cine-low::after {
+  background: radial-gradient(120% 100% at 50% 40%, transparent 40%, rgb(8 9 9 / 0.65) 100%);
+}
+
+/* fine static film grain over photography */
+.cine > .cine-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ───────── Extreme-scale type ───────── */
+.t-mega {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.7rem, 11.2vw, 15.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+.t-giant {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(5rem, 22vw, 26rem);
+  line-height: 0.78;
+  letter-spacing: -0.07em;
+}
+.t-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+.t-micro {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+[dir="rtl"] .t-mega,
+[dir="rtl"] .t-giant {
+  letter-spacing: 0;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes drift {
+  0% { transform: scale(1.08) translate3d(0, 0, 0); }
+  100% { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-drift { animation: none !important; }
+}

@@ -1,26 +1,269 @@
 @import "tailwindcss";
 
+/* ───────── PatroBuild design tokens ───────── */
+@theme {
+  --color-paper: #f2f0eb;
+  --color-ink: #171918;
+  --color-graphite: #252927;
+  --color-ember: #e76b35;
+  --color-ember-deep: #b4451b; /* orange text on paper, AA */
+  --color-concrete: #aaa9a2;
+  --color-slate: #5c5e59; /* secondary text on paper, AA */
+  --color-white: #ffffff;
+
+  --font-sans: var(--nf-body), system-ui, sans-serif;
+  --font-display: var(--nf-display), system-ui, sans-serif;
+  --font-serif: var(--nf-serif), Georgia, serif;
+  --font-mono: var(--nf-mono), ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f2f0eb;
+  --fg: #171918;
+  --muted: #5c5e59;
+  --accent: #b4451b;
+  --line: rgb(23 25 24 / 0.16);
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --header-h: 4.5rem;
+}
+.theme-light {
+  --bg: #f2f0eb;
+  --fg: #171918;
+  --muted: #5c5e59;
+  --accent: #b4451b;
+  --line: rgb(23 25 24 / 0.16);
+}
+.theme-dark {
+  --bg: #171918;
+  --fg: #f2f0eb;
+  --muted: #aaa9a2;
+  --accent: #e76b35;
+  --line: rgb(242 240 235 / 0.16);
+}
+.theme-graphite {
+  --bg: #252927;
+  --fg: #f2f0eb;
+  --muted: #aaa9a2;
+  --accent: #e76b35;
+  --line: rgb(242 240 235 / 0.16);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[dir="rtl"] {
+  --font-sans: var(--nf-arabic), system-ui, sans-serif;
+  --font-display: var(--nf-arabic), system-ui, sans-serif;
+  --font-serif: var(--nf-arabic), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+}
+
+/* ───────── Section surface ───────── */
+.section {
+  background: var(--bg);
+  color: var(--fg);
+  position: relative;
+}
+.pad {
+  padding-block: clamp(4.5rem, 10vw, 10rem);
+}
+.muted {
+  color: var(--muted);
+}
+.accent {
+  color: var(--accent);
+}
+.rule {
+  border-color: var(--line);
+}
+
+/* ───────── Type ───────── */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.9rem, 9.6vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6.4vw, 6.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.t-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.2vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.t-sub {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.t-lead {
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  line-height: 1.55;
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.t-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+[dir="rtl"] .t-hero,
+[dir="rtl"] .t-display,
+[dir="rtl"] .t-title,
+[dir="rtl"] .t-sub {
+  letter-spacing: 0;
+  line-height: 1.18;
+  font-weight: 600;
+}
+[dir="rtl"] .t-serif {
+  font-style: normal;
+}
+[dir="rtl"] .t-label {
+  letter-spacing: 0.04em;
+}
+
+/* ───────── Layout ───────── */
+.container-x {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+/* Architectural column guides */
+.guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+.guides > div {
+  width: 100%;
+  max-width: 120rem;
+  padding-inline: var(--gutter);
+  height: 100%;
+}
+.guides > div > div {
+  height: 100%;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: 25% 100%;
+  border-right: 1px solid var(--line);
+}
+@media (min-width: 768px) {
+  .guides > div > div {
+    background-size: calc(100% / 6) 100%;
+  }
+}
+[dir="rtl"] .guides > div > div {
+  background-image: linear-gradient(to left, var(--line) 1px, transparent 1px);
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+/* ───────── Link underline ───────── */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-expo);
+}
+[dir="rtl"] .link-line {
+  background-position: 100% 100%;
+}
+.link-line:hover,
+.link-line:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ───────── Photo grade: restrained, warm ───────── */
+.grade {
+  filter: saturate(0.88) contrast(1.04);
+}
+
+/* skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  background: var(--color-ember);
+  color: var(--color-ink);
+  padding: 0.6rem 1rem;
+  transform: translateY(-200%);
+  transition: transform 0.3s var(--ease-expo);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@keyframes scrollhint {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(220%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
