@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import PageHero from "@/components/sections/PageHero";
-import CtaStrip from "@/components/sections/CtaStrip";
+import EnquirySection from "@/components/sections/EnquirySection";
 import Specimen from "@/components/ui/Specimen";
 import TLink from "@/components/ui/TLink";
-import Button from "@/components/ui/Button";
+import { ExternalButton } from "@/components/ui/Button";
 import JsonLd from "@/components/ui/JsonLd";
 import { groups, getGroup, getCategory } from "@/content/catalogue";
 import { copy } from "@/content/copy";
@@ -36,10 +36,6 @@ export default async function CategoryPage({ params }: { params: Promise<P> }) {
   const p = copy.products;
   const i = g.categories.indexOf(c);
   const siblings = g.categories.filter((x) => x.slug !== c.slug);
-  const all = groups.flatMap((x) => x.categories.map((y) => ({ g: x, c: y })));
-  const pos = all.findIndex((x) => x.c.slug === c.slug);
-  const prev = all[(pos - 1 + all.length) % all.length];
-  const next = all[(pos + 1) % all.length];
 
   return (
     <>
@@ -48,48 +44,47 @@ export default async function CategoryPage({ params }: { params: Promise<P> }) {
         locale={locale}
         label={`${g.letter}.${String(i + 1).padStart(2, "0")} / ${pick(g.name, locale)}`}
         lines={[pick(c.name, locale)]}
+        sub={pick(c.desc, locale)}
         crumbs={[
           { label: pick(copy.nav.home, locale), href: "/" },
           { label: pick(copy.nav.products, locale), href: "/products" },
           { label: pick(g.name, locale), href: `/products/${g.slug}` },
           { label: pick(c.name, locale) },
         ]}
-      />
+      >
+        <ExternalButton href="#enquiry">{pick(copy.nav.quote, locale)}</ExternalButton>
+      </PageHero>
 
-      <section className="theme-light section pad relative">
-        <div className="guides" aria-hidden><div><div /></div></div>
-        <div className="container-x relative grid-12 gap-y-14">
+      <section className="theme-light section py-14 md:py-20">
+        <div className="container-x grid-12 items-start gap-y-10">
           <div className="col-span-12 lg:col-span-6">
-            <p className="t-lead !text-[clamp(1.3rem,2.3vw,2.2rem)] !leading-[1.3]">{pick(c.desc, locale)}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button href={`/contact?category=${c.slug}#enquiry`}>{pick(copy.nav.quote, locale)}</Button>
-              <Button href={`/products/${g.slug}`} variant="outline">{pick(p.inGroup, locale)}</Button>
-            </div>
-            <h2 className="t-label mb-4 mt-16 accent">{pick(p.specify, locale)}</h2>
+            <h2 className="t-label mb-4 accent">{pick(p.specify, locale)}</h2>
             <ul className="border-t rule">
-              {pick(p.specifyItems, locale).map((s, k) => (
-                <li key={s} className="flex gap-5 border-b rule py-3"><span className="t-label accent">0{k + 1}</span>{s}</li>
+              {pick(p.specifyItems, locale).map((item, k) => (
+                <li key={item} className="flex gap-5 border-b rule py-3"><span className="t-label accent">0{k + 1}</span>{item}</li>
               ))}
             </ul>
           </div>
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+          <figure className="col-span-12 sm:col-span-8 lg:col-span-4 lg:col-start-9">
             <div className="theme-dark section aspect-[4/3] w-full overflow-hidden text-concrete">
               <Specimen pattern={c.pattern} />
             </div>
-            <p className="t-label mt-3 muted">{pick(p.specimenNote, locale)}</p>
-          </div>
+            <figcaption className="t-label mt-3 muted">{pick(p.specimenNote, locale)}</figcaption>
+          </figure>
         </div>
       </section>
 
+      <EnquirySection category={c.slug} />
+
       {siblings.length > 0 && (
-        <section className="theme-dark section pad !py-16 md:!py-24">
+        <section className="theme-graphite section py-14 md:py-20">
           <div className="container-x">
-            <h2 className="t-label mb-8 accent">{pick(p.inGroup, locale)}</h2>
-            <ul className="border-t rule">
-              {siblings.map((s) => (
-                <li key={s.slug} className="border-b rule">
-                  <TLink href={`/products/${g.slug}/${s.slug}`} className="group/s flex items-baseline gap-4 py-4 transition-colors hover:text-ember">
-                    <span className="t-sub flex-1">{pick(s.name, locale)}</span>
+            <h2 className="t-label mb-6 accent">{pick(p.inGroup, locale)}</h2>
+            <ul className="grid gap-x-10 border-t rule sm:grid-cols-2">
+              {siblings.map((sib) => (
+                <li key={sib.slug} className="border-b rule">
+                  <TLink href={`/products/${g.slug}/${sib.slug}`} className="flex items-baseline gap-4 py-4 transition-colors hover:text-ember">
+                    <span className="t-sub flex-1">{pick(sib.name, locale)}</span>
                     <span aria-hidden className="rtl:-scale-x-100">→</span>
                   </TLink>
                 </li>
@@ -98,18 +93,6 @@ export default async function CategoryPage({ params }: { params: Promise<P> }) {
           </div>
         </section>
       )}
-
-      <section className="theme-light section border-t rule">
-        <div className="container-x grid divide-y rule md:grid-cols-2 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse">
-          {[{ d: prev, label: p.prev }, { d: next, label: p.next }].map(({ d, label }, k) => (
-            <TLink key={k} href={`/products/${d.g.slug}/${d.c.slug}`} className="group/n block py-8 md:px-8">
-              <span className="t-label accent">{pick(label, locale)}</span>
-              <span className="t-sub mt-3 block transition-transform duration-500 group-hover/n:translate-x-2 rtl:group-hover/n:-translate-x-2">{pick(d.c.name, locale)}</span>
-            </TLink>
-          ))}
-        </div>
-      </section>
-      <CtaStrip locale={locale} category={c.slug} />
     </>
   );
 }

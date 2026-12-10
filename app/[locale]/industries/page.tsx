@@ -4,7 +4,6 @@ import PageHero from "@/components/sections/PageHero";
 import CtaStrip from "@/components/sections/CtaStrip";
 import Photo from "@/components/ui/Photo";
 import TLink from "@/components/ui/TLink";
-import Reveal from "@/components/ui/Reveal";
 import { industries } from "@/content/industries";
 import { getGroup } from "@/content/catalogue";
 import { copy } from "@/content/copy";
@@ -24,26 +23,25 @@ export default async function Industries({ params }: { params: Promise<{ locale:
     <>
       <PageHero
         locale={locale}
-        label={`03 / ${pick(copy.nav.industries, locale)}`}
+        label={pick(copy.nav.industries, locale)}
         lines={pick(c.title, locale)}
         accentLine={1}
         sub={pick(c.page, locale)}
         image="siteOverhead"
         crumbs={[{ label: pick(copy.nav.home, locale), href: "/" }, { label: pick(copy.nav.industries, locale) }]}
       />
-      <section className="theme-light section pad relative">
-        <div className="guides" aria-hidden><div><div /></div></div>
-        <div className="container-x relative space-y-20 md:space-y-32">
+      <section className="theme-light section pad">
+        <div className="container-x space-y-16 md:space-y-24">
           {industries.map((ind, i) => {
             const flip = i % 2 === 1;
             return (
-              <article key={ind.slug} id={ind.slug} className="grid-12 scroll-mt-28 items-end gap-y-8">
+              <article key={ind.slug} id={ind.slug} className="grid-12 scroll-mt-24 items-center gap-y-8">
                 <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : ""}`}>
                   <div className={i % 3 === 0 ? "aspect-[16/10]" : i % 3 === 1 ? "aspect-[3/2]" : "aspect-[16/9]"}>
                     <Photo name={ind.image} sizes="(min-width:1024px) 58vw, 100vw" />
                   </div>
                 </div>
-                <Reveal className={`col-span-12 lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
+                <div className={`col-span-12 lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
                   <span className="t-label accent">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="t-title mt-4">{pick(ind.name, locale)}</h2>
                   <p className="mt-4 muted">{pick(ind.blurb, locale)}</p>
@@ -62,7 +60,7 @@ export default async function Industries({ params }: { params: Promise<{ locale:
                       );
                     })}
                   </ul>
-                </Reveal>
+                </div>
               </article>
             );
           })}

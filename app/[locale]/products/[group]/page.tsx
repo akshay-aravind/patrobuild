@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import PageHero from "@/components/sections/PageHero";
-import CtaStrip from "@/components/sections/CtaStrip";
-import { CategoryRows, CategoryMosaic } from "@/components/sections/CatalogueViews";
+import EnquirySection from "@/components/sections/EnquirySection";
+import { CategoryRows } from "@/components/sections/CatalogueViews";
 import TLink from "@/components/ui/TLink";
-import Button from "@/components/ui/Button";
+import { ExternalButton } from "@/components/ui/Button";
 import { groups, getGroup } from "@/content/catalogue";
 import { copy } from "@/content/copy";
 import { routing } from "@/i18n/routing";
@@ -30,8 +30,6 @@ export default async function GroupPage({ params }: { params: Promise<P> }) {
   const g = getGroup(group);
   if (!g) notFound();
   const p = copy.products;
-  const idx = groups.indexOf(g);
-  const mosaic = idx % 2 === 1;
 
   return (
     <>
@@ -43,18 +41,19 @@ export default async function GroupPage({ params }: { params: Promise<P> }) {
         image={g.image}
         crumbs={[{ label: pick(copy.nav.home, locale), href: "/" }, { label: pick(copy.nav.products, locale), href: "/products" }, { label: pick(g.name, locale) }]}
       >
-        <Button href={`/contact#enquiry`}>{pick(copy.nav.quote, locale)}</Button>
+        <ExternalButton href="#enquiry">{pick(copy.nav.quote, locale)}</ExternalButton>
       </PageHero>
 
-      <section className={`${mosaic ? "theme-dark" : "theme-light"} section pad relative`}>
-        <div className="guides" aria-hidden><div><div /></div></div>
-        <div className="container-x relative">
-          <h2 className="t-label mb-10 accent">{pick(p.categories, locale)} ({g.categories.length})</h2>
-          {mosaic ? <CategoryMosaic group={g} locale={locale} /> : <CategoryRows group={g} locale={locale} />}
+      <section className="theme-light section py-14 md:py-20">
+        <div className="container-x">
+          <h2 className="t-label mb-6 accent">{pick(p.categories, locale)} ({g.categories.length})</h2>
+          <CategoryRows group={g} locale={locale} />
         </div>
       </section>
 
-      <section className="theme-graphite section pad !py-16 md:!py-24">
+      <EnquirySection />
+
+      <section className="theme-graphite section py-14 md:py-20">
         <div className="container-x">
           <h2 className="t-label mb-8 accent">{pick(p.other, locale)}</h2>
           <ul className="grid gap-x-10 border-t rule sm:grid-cols-2">
@@ -70,7 +69,6 @@ export default async function GroupPage({ params }: { params: Promise<P> }) {
           </ul>
         </div>
       </section>
-      <CtaStrip locale={locale} />
     </>
   );
 }

@@ -59,16 +59,7 @@ html[dir="rtl"] {
 html {
   background: var(--color-paper);
   -webkit-text-size-adjust: 100%;
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -185,37 +176,6 @@ body {
   column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
 }
 
-/* Architectural column guides */
-.guides {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-}
-.guides > div {
-  width: 100%;
-  max-width: 120rem;
-  padding-inline: var(--gutter);
-  height: 100%;
-}
-.guides > div > div {
-  height: 100%;
-  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
-  background-size: 25% 100%;
-  border-right: 1px solid var(--line);
-}
-@media (min-width: 768px) {
-  .guides > div > div {
-    background-size: calc(100% / 6) 100%;
-  }
-}
-[dir="rtl"] .guides > div > div {
-  background-image: linear-gradient(to left, var(--line) 1px, transparent 1px);
-  border-right: 0;
-  border-left: 1px solid var(--line);
-}
-
 /* ───────── Link underline ───────── */
 .link-line {
   background-image: linear-gradient(currentColor, currentColor);
@@ -232,11 +192,6 @@ body {
   background-size: 100% 1px;
 }
 
-/* ───────── Photo grade: restrained, warm ───────── */
-.grade {
-  filter: saturate(0.88) contrast(1.04);
-}
-
 /* skip link */
 .skip-link {
   position: fixed;
@@ -251,11 +206,6 @@ body {
 }
 .skip-link:focus {
   transform: translateY(0);
-}
-
-@keyframes scrollhint {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(220%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

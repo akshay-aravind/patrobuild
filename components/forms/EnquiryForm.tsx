@@ -27,7 +27,8 @@ function Field({ id, label, optional, error, children, className = "" }: { id: s
   );
 }
 
-export default function EnquiryForm() {
+/** `defaultCategory` pre-selects a category; otherwise `?category=<slug>` in the URL does. */
+export default function EnquiryForm({ defaultCategory }: { defaultCategory?: string }) {
   const locale = useLocale();
   const f = copy.form;
   const t = (k: keyof typeof f) => pick(f[k], locale);
@@ -40,8 +41,7 @@ export default function EnquiryForm() {
     mode: "onTouched",
   });
 
-  // ?category=<slug> pre-selects the category (links from the catalogue)
-  const preset = params.get("category");
+  const preset = defaultCategory ?? params.get("category");
   useEffect(() => {
     if (preset && allCategories.some((c) => c.category.slug === preset)) setValue("category", preset);
   }, [preset, setValue]);

@@ -54,7 +54,7 @@ export default function Button(props: AsLink | AsButton) {
   );
 }
 
-/** External link styled as a button (mailto:, tel:, wa.me). */
+/** Plain anchor styled as a button: same-page hashes, mailto:, tel:, wa.me. */
 export function ExternalButton({ href, children, variant = "solid", className = "", arrow = true, ...rest }: Common & { href: string } & Omit<ComponentProps<"a">, "children" | "className" | "href">) {
   const v = variants[variant];
   return (

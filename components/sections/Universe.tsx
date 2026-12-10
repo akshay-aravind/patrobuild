@@ -10,7 +10,7 @@ import { groups } from "@/content/catalogue";
 import { copy } from "@/content/copy";
 import { pick } from "@/lib/l";
 
-/** Full-bleed product universe: the background photograph changes with the group you point at. */
+/** Product browser: point at a group to see its categories; the background photograph follows. */
 export default function Universe() {
   const locale = useLocale();
   const u = copy.universe;
@@ -19,23 +19,22 @@ export default function Universe() {
   const lights = ["right", "left", "low"] as const;
 
   return (
-    <section className="theme-dark section relative min-h-[100svh] overflow-hidden bg-ink py-24 md:py-32">
+    <section className="theme-dark section pad relative overflow-hidden bg-ink">
       <div aria-hidden className="absolute inset-0">
         {groups.map((g, i) => (
           <div key={g.slug} className={`absolute inset-0 transition-opacity duration-[1100ms] ease-[var(--ease-expo)] ${i === active ? "opacity-100" : "opacity-0"}`}>
-            <Photo name={g.image} sizes="100vw" reveal={false} zoom={false} light={lights[i % 3]} drift={i === active} />
+            <Photo name={g.image} sizes="100vw" zoom={false} light={lights[i % 3]} />
           </div>
         ))}
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/10 rtl:bg-gradient-to-l" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       </div>
-      <div className="guides" aria-hidden><div><div /></div></div>
 
       <div className="container-x relative">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
           <div>
-            <p className="t-micro mb-6 text-ember">{pick(u.label, locale)}</p>
-            <Headline lines={pick(u.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-mega !text-[clamp(2.6rem,8.4vw,10rem)]" />
+            <p className="t-label mb-6 text-ember">{pick(u.label, locale)}</p>
+            <Headline lines={pick(u.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-display" />
           </div>
           <p className="t-lead max-w-xs text-paper/80">{pick(u.sub, locale)}</p>
         </div>
@@ -55,7 +54,7 @@ export default function Universe() {
                     className={`group/r flex w-full items-baseline gap-4 border-t border-paper/20 py-3 text-start transition-colors duration-500 md:gap-6 md:py-4 ${on ? "text-paper" : "text-paper/55 hover:text-paper"}`}
                   >
                     <span className={`t-micro w-5 shrink-0 transition-colors ${on ? "text-ember" : ""}`}>{g.letter}</span>
-                    <span className={`flex-1 font-display text-[clamp(1.5rem,3.7vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.045em] transition-transform duration-700 ease-[var(--ease-expo)] ${on ? "translate-x-2 rtl:-translate-x-2" : ""}`}>{pick(g.name, locale)}</span>
+                    <span className={`flex-1 font-display text-[clamp(1.35rem,2.8vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.045em] transition-transform duration-700 ease-[var(--ease-expo)] ${on ? "translate-x-2 rtl:-translate-x-2" : ""}`}>{pick(g.name, locale)}</span>
                     <span className="t-micro shrink-0" dir="ltr">{String(g.categories.length).padStart(2, "0")}</span>
                   </button>
                 </li>
@@ -66,7 +65,7 @@ export default function Universe() {
 
           <div className="lg:col-span-4 lg:col-start-9">
             <div key={cur.slug} className="lg:sticky lg:top-28">
-              <p className="t-micro mb-4 text-ember">{cur.letter} / {pick(cur.tag, locale)}</p>
+              <p className="t-label mb-4 text-ember">{cur.letter} / {pick(cur.tag, locale)}</p>
               <p className="mb-6 max-w-sm text-paper/85">{pick(cur.blurb, locale)}</p>
               <ul className="border-t border-paper/20">
                 {cur.categories.map((c, i) => (
@@ -84,8 +83,8 @@ export default function Universe() {
           </div>
         </div>
 
-        <div className="mt-14 flex justify-end">
-          <TLink href="/products" className="t-micro link-line py-2">{pick(u.all, locale)} →</TLink>
+        <div className="mt-10 flex justify-end">
+          <TLink href="/products" className="t-label link-line py-2">{pick(u.all, locale)} →</TLink>
         </div>
       </div>
     </section>

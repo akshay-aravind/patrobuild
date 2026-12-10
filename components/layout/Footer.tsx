@@ -18,13 +18,13 @@ export default function Footer() {
   const locale = useLocale();
   const f = copy.footer;
   return (
-    <footer className="theme-dark section relative overflow-hidden">
-      <div className="container-x pt-20 md:pt-28">
+    <footer className="theme-dark section relative border-t border-paper/10">
+      <div className="container-x pb-14 pt-16 md:pt-20">
         <div className="grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-4">
             <Logo className="text-paper" />
-            <p className="t-sub mt-8 max-w-xs">{pick(f.tagline, locale)}</p>
-            <address className="mt-8 not-italic text-concrete">
+            <p className="t-sub mt-6 max-w-xs">{pick(f.tagline, locale)}</p>
+            <address className="mt-6 not-italic text-concrete">
               {site.address.name}<br />
               {site.address.city}, {site.address.country}
             </address>
@@ -59,14 +59,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
-      <div
-        aria-hidden
-        data-text={site.upper}
-        className="pointer-events-none mt-16 select-none overflow-hidden whitespace-nowrap text-center font-display font-bold leading-[0.78] tracking-[-0.06em] text-ink before:[-webkit-text-stroke:1px_rgba(242,240,235,0.18)] before:content-[attr(data-text)]"
-        style={{ fontSize: "clamp(3.4rem, 15.4vw, 22rem)", minHeight: "0.8em" }}
-        dir="ltr"
-      />
 
       <div className="container-x t-label flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 py-6 text-concrete">
         <span>© {new Date().getFullYear()} {site.name}. {pick(f.rights, locale)}</span>

@@ -1,6 +1,6 @@
 # PatroBuild — Construction & Industrial Materials
 
-Bilingual (EN / AR) marketing and enquiry site. Next.js 16 (App Router) · TypeScript · Tailwind v4 · GSAP + ScrollTrigger · Lenis · next-intl · React Hook Form + Zod.
+Bilingual (EN / AR) marketing and enquiry site. Next.js 16 (App Router) · TypeScript · Tailwind v4 · next-intl · React Hook Form + Zod.
 
 ## Run
 
@@ -22,11 +22,11 @@ npm run lint
 | Photography | `content/images.ts` |
 | Design tokens, type scale, guides | `app/globals.css` |
 
-Contact details are the verified details already used on the PatroPack site (info@patropack.com, +971 585 956 727, Infinity Cart FZE LLC, Sharjah). Nothing about the business has been invented: no statistics, certifications, clients, testimonials or projects.
+Contact details: info@patrobuild.com, +971 585 956 727, Infinity Cart FZE LLC, Sharjah. Nothing about the business has been invented: no statistics, certifications, clients, testimonials or projects.
 
 ## Catalogue
 
-Add or edit a category in `content/catalogue.ts`; its page (`/products/<group>/<category>`), the enquiry dropdown, the home "Product universe" and the products index update automatically. Each category has a `pattern` (a technical material drawing shown until real photography exists).
+Add or edit a category in `content/catalogue.ts`; its page (`/products/<group>/<category>`), the enquiry dropdown, the home product browser and the products index update automatically. Each category has a `pattern` (a technical material drawing shown until real photography exists).
 
 ## Photography
 
@@ -48,6 +48,7 @@ Import the repo, set `NEXT_PUBLIC_SITE_URL`, deploy. The site uses `proxy.ts` fo
 
 ## Notes
 
-- Motion respects `prefers-reduced-motion` (no smooth scroll, reveals or hero sequence; all content stays visible).
+- Motion is deliberately minimal: native scrolling, instant page navigation, no scroll-triggered reveals. Hover states only.
+- The quote form appears on Contact (first thing under the heading), at the end of Home, and on every product group and category page with that category pre-selected.
 - Arabic copy is a first draft and should be reviewed by a native speaker.
 - Privacy and Terms pages are short standard drafts; have them reviewed before launch.

@@ -1,5 +1,5 @@
 // Company identity: single source of truth.
-// Contact details are the verified details already used by the owner's PatroPack site.
+// Contact details supplied by the owner.
 export const site = {
   name: "PatroBuild",
   upper: "PATROBUILD",
@@ -9,7 +9,7 @@ export const site = {
   phone: "+971 585 956 727",
   phoneHref: "+971585956727",
   whatsapp: "971585956727",
-  email: "info@patropack.com",
+  email: "info@patrobuild.com",
   address: { name: "Infinity Cart FZE LLC", city: "Sharjah", country: "United Arab Emirates" },
   // Web3Forms access key: enquiries are emailed to the inbox this key was created for.
   // It is public by design (it can only send to that inbox), so it ships in the browser bundle.

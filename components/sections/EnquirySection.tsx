@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ElementType } from "react";
 import { useLocale } from "next-intl";
 import Headline from "@/components/ui/Headline";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -7,33 +7,66 @@ import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 import { pick } from "@/lib/l";
 
-/** The conversion section: big statement on the left, the enquiry form on a paper panel on the right. */
-export default function EnquirySection({ id = "enquiry" }: { id?: string }) {
+type Props = {
+  id?: string;
+  /** h1 on the Contact page, h2 everywhere else. */
+  as?: ElementType;
+  label?: string;
+  lines?: string[];
+  sub?: string;
+  /** Category slug to pre-select in the form. */
+  category?: string;
+  showAddress?: boolean;
+  className?: string;
+};
+
+/**
+ * Intro, then the form, then direct contact. On large screens the form sits on the right
+ * and starts level with the heading; on phones it comes straight after the heading.
+ */
+export default function EnquirySection({ id = "enquiry", as = "h2", label, lines, sub, category, showAddress, className = "pad" }: Props) {
   const locale = useLocale();
   const c = copy.cta;
+  const k = copy.contact;
   return (
-    <section id={id} className="theme-dark section pad relative scroll-mt-16 overflow-hidden">
-      <div className="guides" aria-hidden><div><div /></div></div>
-      <div className="container-x relative grid-12 gap-y-14">
-        <div className="col-span-12 lg:col-span-6">
-          <p className="t-label mb-8 accent">{pick(c.label, locale)}</p>
-          <Headline lines={pick(c.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-display !text-[clamp(2.3rem,5.6vw,6rem)]" />
-          <p className="t-lead mt-10 max-w-md muted">{pick(c.sub, locale)}</p>
-          <div className="mt-10 space-y-5">
-            <a href={`tel:${site.phoneHref}`} className="t-sub link-line block w-fit" dir="ltr">{site.phone}</a>
-            <a href={`mailto:${site.email}`} className="t-sub link-line block w-fit">{site.email}</a>
-            <ExternalButton href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-2 w-full sm:w-auto sm:min-w-[14rem]">
-              WhatsApp
-            </ExternalButton>
-          </div>
+    <section id={id} className={`theme-dark section relative scroll-mt-16 md:scroll-mt-[4.5rem] ${className}`}>
+      <div className="container-x grid-12 gap-y-10 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+        <div className="col-span-12 lg:col-span-5">
+          <p className="t-label mb-5 accent">{label ?? pick(c.label, locale)}</p>
+          <Headline as={as} lines={lines ?? pick(c.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-display !text-[clamp(2.1rem,4.4vw,4.25rem)]" />
+          <p className="t-lead mt-6 max-w-md muted">{sub ?? pick(c.sub, locale)}</p>
         </div>
-        <div className="col-span-12 lg:col-span-6">
-          <div className="theme-light section p-6 md:p-10">
-            <h2 className="t-sub mb-8">{pick(copy.form.title, locale)}</h2>
+
+        <div className="col-span-12 lg:col-span-7 lg:col-start-6 lg:row-span-2">
+          <div className="theme-light section p-5 sm:p-8 md:p-10">
+            <h2 className="t-sub mb-6">{pick(copy.form.title, locale)}</h2>
             <Suspense fallback={<div className="min-h-[30rem]" />}>
-              <EnquiryForm />
+              <EnquiryForm defaultCategory={category} />
             </Suspense>
           </div>
+        </div>
+
+        <div className="col-span-12 lg:col-span-5">
+          <p className="t-label mb-5 muted">{pick(k.details, locale)}</p>
+          <dl className="space-y-5">
+            <div>
+              <dt className="t-label muted">{pick(k.phone, locale)}</dt>
+              <dd className="t-sub mt-1"><a href={`tel:${site.phoneHref}`} className="link-line" dir="ltr">{site.phone}</a></dd>
+            </div>
+            <div>
+              <dt className="t-label muted">{pick(k.email, locale)}</dt>
+              <dd className="t-sub mt-1"><a href={`mailto:${site.email}`} className="link-line break-all">{site.email}</a></dd>
+            </div>
+            {showAddress && (
+              <div>
+                <dt className="t-label muted">{pick(k.address, locale)}</dt>
+                <dd className="mt-1"><address className="not-italic">{site.address.name}<br />{site.address.city}, {site.address.country}</address></dd>
+              </div>
+            )}
+          </dl>
+          <ExternalButton href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-8 w-full sm:w-auto sm:min-w-[15rem]">
+            {pick(k.chat, locale)}
+          </ExternalButton>
         </div>
       </div>
     </section>
