@@ -11,6 +11,9 @@ export const site = {
   whatsapp: "971585956727",
   email: "info@patropack.com",
   address: { name: "Infinity Cart FZE LLC", city: "Sharjah", country: "United Arab Emirates" },
+  // Web3Forms access key: enquiries are emailed to the inbox this key was created for.
+  // It is public by design (it can only send to that inbox), so it ships in the browser bundle.
+  web3formsKey: "d1992d43-0112-4f1d-9f3d-5725f23840c8",
 } as const;
 
 export const whatsappLink = (message?: string) =>

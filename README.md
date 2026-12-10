@@ -32,17 +32,11 @@ Add or edit a category in `content/catalogue.ts`; its page (`/products/<group>/<
 
 `content/images.ts` holds the photographs. To use your own, put files in `public/images/` and set `src: "/images/your-file.jpg"` (keep the key). Categories currently show material reference drawings (`components/ui/Specimen.tsx`) rather than photos, deliberately, so no unrelated stock image is ever shown. To add a real photo for a category, render `<Photo name="…" />` in `components/sections/CatalogueViews.tsx` in place of `<Specimen />`.
 
-## Enquiry form (needs configuration)
+## Enquiry form
 
-The form posts to `/api/enquiry`, which validates and emails the enquiry via Resend's REST API. Set these environment variables (locally in `.env.local`, on Vercel in Project Settings):
+The form validates in the browser (React Hook Form + Zod) and posts straight to [Web3Forms](https://web3forms.com), which emails the enquiry to the inbox the access key was created for. The key is `web3formsKey` in `content/site.ts`; it is public by design (it can only deliver to that inbox), so no environment variables or server route are needed. To send enquiries to a different inbox, create a new key on web3forms.com and replace it there.
 
-```
-RESEND_API_KEY=...
-ENQUIRY_TO_EMAIL=where-enquiries-go@your-domain.com
-ENQUIRY_FROM_EMAIL="PatroBuild <enquiries@your-domain.com>"   # optional, must be a verified Resend sender
-```
-
-Until they are set the endpoint answers 503 and the form shows a clear message with ready-filled **WhatsApp** and **email** buttons, so no enquiry is silently lost. A honeypot field filters basic bots; consider adding rate limiting.
+If a submission fails the form shows ready-filled **WhatsApp** and **email** buttons, so no enquiry is silently lost. A hidden honeypot field drops basic bots before anything is sent.
 
 ## Production domain
 
@@ -50,7 +44,7 @@ Set `NEXT_PUBLIC_SITE_URL=https://your-domain` before building. Canonical URLs, 
 
 ## Deploy (Vercel)
 
-Import the repo, add the environment variables above, deploy. The site uses `proxy.ts` for locale routing and an API route, so it needs the Node/Vercel runtime rather than a static export.
+Import the repo, set `NEXT_PUBLIC_SITE_URL`, deploy. The site uses `proxy.ts` for locale routing, so it needs the Node/Vercel runtime rather than a static export.
 
 ## Notes
 

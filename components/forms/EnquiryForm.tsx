@@ -64,12 +64,35 @@ export default function EnquiryForm() {
     ].filter(Boolean).join("\n");
   };
 
+  // Sent straight from the browser to Web3Forms, which emails it to the inbox tied to the access key.
   const submit = handleSubmit(async (v) => {
+    if (v.website) { setStatus("done"); reset(); return; } // honeypot: pretend success to bots
     setStatus("sending");
+    const cat = allCategories.find((c) => c.category.slug === v.category);
+    const categoryName = cat ? `${cat.group.letter} · ${cat.category.name.en}` : v.category;
     try {
-      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.web3formsKey,
+          subject: `Enquiry: ${categoryName} — ${v.company}`,
+          from_name: "PatroBuild website",
+          replyto: v.email,
+          botcheck: false,
+          Name: v.name,
+          Company: v.company,
+          email: v.email,
+          Phone: v.phone,
+          Category: categoryName,
+          "Estimated quantity": v.quantity || "-",
+          "Project requirements": v.requirements,
+          "Additional message": v.message || "-",
+          Language: locale,
+        }),
+      });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
+      if (res.ok && data.success) {
         setStatus("done");
         reset();
       } else setStatus("fail");
