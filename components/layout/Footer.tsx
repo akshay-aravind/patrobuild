@@ -19,8 +19,8 @@ export default function Footer() {
   const f = copy.footer;
   return (
     <footer className="theme-dark section relative border-t border-paper/10">
-      <div className="container-x pb-14 pt-16 md:pt-20">
-        <div className="grid-12 gap-y-14">
+      <div className="container-x pb-12 pt-16 md:pt-20">
+        <div data-stagger className="grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-4">
             <Logo className="text-paper" />
             <p className="t-sub mt-6 max-w-xs">{pick(f.tagline, locale)}</p>
@@ -60,8 +60,23 @@ export default function Footer() {
         </div>
       </div>
 
+      <div
+        aria-hidden
+        data-fill
+        dir="ltr"
+        className="wordmark pointer-events-none overflow-hidden"
+        style={{ fontSize: "clamp(3.2rem, 14.6vw, 21rem)" }}
+      >
+        {site.upper}
+        <span>{site.upper}</span>
+      </div>
+
       <div className="container-x t-label flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 py-6 text-concrete">
-        <span>© {new Date().getFullYear()} {site.name}. {pick(f.rights, locale)}</span>
+        <span>
+          © {new Date().getFullYear()} {site.name}. {pick(f.rights, locale)}{" "}
+          {pick(f.partOf, locale)}{" "}
+          <a href={site.parent.url} className="link-line hover:text-paper">{site.parent.name}</a>.
+        </span>
         <span className="flex gap-6">
           <TLink href="/privacy" className="link-line">{pick(f.privacy, locale)}</TLink>
           <TLink href="/terms" className="link-line">{pick(f.terms, locale)}</TLink>

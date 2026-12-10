@@ -1,4 +1,4 @@
-import { Suspense, type ElementType } from "react";
+import { Suspense, type CSSProperties, type ElementType } from "react";
 import { useLocale } from "next-intl";
 import Headline from "@/components/ui/Headline";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -17,6 +17,8 @@ type Props = {
   /** Category slug to pre-select in the form. */
   category?: string;
   showAddress?: boolean;
+  /** Animate the heading on page load (top of the Contact page) rather than on scroll. */
+  intro?: boolean;
   className?: string;
 };
 
@@ -24,7 +26,8 @@ type Props = {
  * Intro, then the form, then direct contact. On large screens the form sits on the right
  * and starts level with the heading; on phones it comes straight after the heading.
  */
-export default function EnquirySection({ id = "enquiry", as = "h2", label, lines, sub, category, showAddress, className = "pad" }: Props) {
+export default function EnquirySection({ id = "enquiry", as = "h2", label, lines, sub, category, showAddress, intro, className = "pad" }: Props) {
+  const fade = intro ? { "data-intro": "up" } : { "data-reveal": "up" };
   const locale = useLocale();
   const c = copy.cta;
   const k = copy.contact;
@@ -32,9 +35,9 @@ export default function EnquirySection({ id = "enquiry", as = "h2", label, lines
     <section id={id} className={`theme-dark section relative scroll-mt-16 md:scroll-mt-[4.5rem] ${className}`}>
       <div className="container-x grid-12 gap-y-10 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <div className="col-span-12 lg:col-span-5">
-          <p className="t-label mb-5 accent">{label ?? pick(c.label, locale)}</p>
-          <Headline as={as} lines={lines ?? pick(c.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-display !text-[clamp(2.1rem,4.4vw,4.25rem)]" />
-          <p className="t-lead mt-6 max-w-md muted">{sub ?? pick(c.sub, locale)}</p>
+          <p {...fade} className="t-label mb-5 accent">{label ?? pick(c.label, locale)}</p>
+          <Headline as={as} intro={intro} delay={intro ? 120 : 0} lines={lines ?? pick(c.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-display !text-[clamp(2.1rem,4.4vw,4.25rem)]" />
+          <p {...fade} style={{ "--d": "260ms" } as CSSProperties} className="t-lead mt-6 max-w-md muted">{sub ?? pick(c.sub, locale)}</p>
         </div>
 
         <div className="col-span-12 lg:col-span-7 lg:col-start-6 lg:row-span-2">
@@ -46,7 +49,7 @@ export default function EnquirySection({ id = "enquiry", as = "h2", label, lines
           </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-5">
+        <div {...fade} style={{ "--d": "360ms" } as CSSProperties} className="col-span-12 lg:col-span-5">
           <p className="t-label mb-5 muted">{pick(k.details, locale)}</p>
           <dl className="space-y-5">
             <div>
@@ -64,7 +67,7 @@ export default function EnquirySection({ id = "enquiry", as = "h2", label, lines
               </div>
             )}
           </dl>
-          <ExternalButton href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-8 w-full sm:w-auto sm:min-w-[15rem]">
+          <ExternalButton href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" variant="outline" magnetic className="mt-8 w-full sm:w-auto sm:min-w-[15rem]">
             {pick(k.chat, locale)}
           </ExternalButton>
         </div>

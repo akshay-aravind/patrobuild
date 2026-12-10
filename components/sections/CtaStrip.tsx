@@ -14,8 +14,8 @@ export default function CtaStrip({ locale }: { locale: string }) {
           <Headline lines={pick(c.title, locale)} accentLine={locale === "ar" ? undefined : 1} className="t-display !text-[clamp(2rem,4.4vw,4.25rem)]" />
         </div>
         <div className="col-span-12 flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-stretch">
-          <Button href="/contact">{pick(copy.nav.quote, locale)}</Button>
-          <ExternalButton href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" variant="outline">WhatsApp</ExternalButton>
+          <Button href="/contact" magnetic>{pick(copy.nav.quote, locale)}</Button>
+          <ExternalButton href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" variant="outline" magnetic>WhatsApp</ExternalButton>
         </div>
       </div>
     </section>

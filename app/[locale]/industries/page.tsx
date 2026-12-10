@@ -12,7 +12,7 @@ import { pick } from "@/lib/l";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/industries", pick(copy.nav.industries, locale), pick(copy.industries.page, locale));
+  return pageMeta(locale, "/industries", pick(copy.meta.pages.industries, locale), `${pick(copy.industries.page, locale)} ${pick(copy.industries.sub, locale)}`);
 }
 
 export default async function Industries({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,10 +38,10 @@ export default async function Industries({ params }: { params: Promise<{ locale:
               <article key={ind.slug} id={ind.slug} className="grid-12 scroll-mt-24 items-center gap-y-8">
                 <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : ""}`}>
                   <div className={i % 3 === 0 ? "aspect-[16/10]" : i % 3 === 1 ? "aspect-[3/2]" : "aspect-[16/9]"}>
-                    <Photo name={ind.image} sizes="(min-width:1024px) 58vw, 100vw" />
+                    <Photo name={ind.image} sizes="(min-width:1024px) 58vw, 100vw" parallax={6} />
                   </div>
                 </div>
-                <div className={`col-span-12 lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
+                <div data-stagger className={`col-span-12 lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
                   <span className="t-label accent">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="t-title mt-4">{pick(ind.name, locale)}</h2>
                   <p className="mt-4 muted">{pick(ind.blurb, locale)}</p>

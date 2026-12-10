@@ -4,8 +4,13 @@ export const site = {
   name: "PatroBuild",
   upper: "PATROBUILD",
   legalName: "Infinity Cart FZE LLC",
-  // Set NEXT_PUBLIC_SITE_URL when the production domain is known; canonical URLs and the sitemap use it.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  // Production address (www is the primary host; the bare domain redirects to it on Vercel).
+  // Canonical URLs, hreflang, the sitemap and structured data all use it. NEXT_PUBLIC_SITE_URL overrides it.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.patrobuild.com").replace(/\/$/, ""),
+  // Google Search Console "HTML tag" verification code (only needed if you verify by meta tag instead of DNS).
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  // The group PatroBuild belongs to (used in structured data and the footer).
+  parent: { name: "Patrons Group International", url: "https://www.patronsgroupinternational.com" },
   phone: "+971 585 956 727",
   phoneHref: "+971585956727",
   whatsapp: "971585956727",

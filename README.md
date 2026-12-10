@@ -38,13 +38,20 @@ The form validates in the browser (React Hook Form + Zod) and posts straight to 
 
 If a submission fails the form shows ready-filled **WhatsApp** and **email** buttons, so no enquiry is silently lost. A hidden honeypot field drops basic bots before anything is sent.
 
-## Production domain
+## Production domain & SEO
 
-Set `NEXT_PUBLIC_SITE_URL=https://your-domain` before building. Canonical URLs, hreflang alternates, `sitemap.xml` and `robots.txt` are emitted only when it is set (the domain was not known, so none was invented).
+The primary address is **https://www.patrobuild.com** (`site.url` in `content/site.ts`; `NEXT_PUBLIC_SITE_URL` overrides it). Everything below is built from it:
+
+- `/robots.txt` allows all crawling and points to the sitemap. On Vercel **preview** deployments it blocks all crawling, so test builds never reach Google.
+- `/sitemap.xml` lists every page in English and Arabic (90 URLs) with `hreflang` alternates and `x-default` → English.
+- Every page has a title, a description, a canonical URL, `hreflang` links (en, ar, x-default), Open Graph and Twitter tags, and a share image (`app/[locale]/opengraph-image.tsx`).
+- JSON-LD: Organization (with logo, contact point, parent Patrons Group International) and WebSite on every page; BreadcrumbList on inner pages; Service on each category page.
+- Icons: `favicon.ico`, `icon.svg`, `apple-icon.png`, plus `public/icons/` (192, 512, maskable) used by `/manifest.webmanifest` and as the Google logo.
+- Search Console's "HTML tag" method: set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to the code Google gives you. DNS verification needs no code.
 
 ## Deploy (Vercel)
 
-Import the repo, set `NEXT_PUBLIC_SITE_URL`, deploy. The site uses `proxy.ts` for locale routing, so it needs the Node/Vercel runtime rather than a static export.
+Import the repo and deploy; no environment variables are required. In **Settings → Domains** add `www.patrobuild.com` as the primary domain and `patrobuild.com` set to **redirect (308) to www.patrobuild.com**. The site uses `proxy.ts` for locale routing, so it needs the Node/Vercel runtime rather than a static export.
 
 ## Notes
 

@@ -11,7 +11,7 @@ import { groups, getGroup, getCategory } from "@/content/catalogue";
 import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 import { routing } from "@/i18n/routing";
-import { pageMeta } from "@/lib/seo";
+import { abs, orgId, pageMeta } from "@/lib/seo";
 import { pick } from "@/lib/l";
 
 type P = { locale: string; group: string; category: string };
@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<P> }): Prom
   const { locale, group, category } = await params;
   const g = getGroup(group);
   const c = g && getCategory(g, category);
-  return g && c ? pageMeta(locale, `/products/${g.slug}/${c.slug}`, pick(c.name, locale), pick(c.desc, locale)) : {};
+  if (!g || !c) return {};
+  const name = pick(c.name, locale);
+  const title = locale === "ar" ? `مورد ${name} في الإمارات` : `${name} supplier in UAE`;
+  return pageMeta(locale, `/products/${g.slug}/${c.slug}`, title, `${pick(c.desc, locale)} ${pick(copy.meta.quoteTail, locale)}`);
 }
 
 export default async function CategoryPage({ params }: { params: Promise<P> }) {
@@ -39,7 +42,20 @@ export default async function CategoryPage({ params }: { params: Promise<P> }) {
 
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: c.name.en, description: c.desc.en, provider: { "@type": "Organization", name: site.name } }} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": `${abs(locale, `/products/${g.slug}/${c.slug}`)}#service`,
+          name: pick(c.name, locale),
+          serviceType: locale === "ar" ? "توريد مواد البناء والمستلزمات الصناعية" : "Construction and industrial materials supply",
+          category: pick(g.name, locale),
+          description: pick(c.desc, locale),
+          url: abs(locale, `/products/${g.slug}/${c.slug}`),
+          areaServed: { "@type": "Country", name: "United Arab Emirates" },
+          provider: { "@type": "Organization", "@id": orgId, name: site.name, url: site.url },
+        }}
+      />
       <PageHero
         locale={locale}
         label={`${g.letter}.${String(i + 1).padStart(2, "0")} / ${pick(g.name, locale)}`}

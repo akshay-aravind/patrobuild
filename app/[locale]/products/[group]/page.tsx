@@ -21,7 +21,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<P> }): Promise<Metadata> {
   const { locale, group } = await params;
   const g = getGroup(group);
-  return g ? pageMeta(locale, `/products/${g.slug}`, pick(g.name, locale), pick(g.blurb, locale)) : {};
+  if (!g) return {};
+  const name = pick(g.name, locale);
+  const title = locale === "ar" ? `${name} في الإمارات` : `${name} in UAE`;
+  return pageMeta(locale, `/products/${g.slug}`, title, `${pick(g.blurb, locale)} ${pick(copy.meta.quoteTail, locale)}`);
 }
 
 export default async function GroupPage({ params }: { params: Promise<P> }) {

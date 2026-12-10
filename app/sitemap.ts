@@ -3,19 +3,36 @@ import { site } from "@/content/site";
 import { groups } from "@/content/catalogue";
 import { routing } from "@/i18n/routing";
 
-const staticPaths = ["", "/about", "/products", "/industries", "/contact", "/privacy", "/terms"];
+type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
-/** Emits URLs only when the production domain is known (NEXT_PUBLIC_SITE_URL). */
+const pages: Entry[] = [
+  { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/products", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+  ...groups.flatMap((g) => [
+    { path: `/products/${g.slug}`, priority: 0.8, changeFrequency: "monthly" as const },
+    ...g.categories.map((c) => ({ path: `/products/${g.slug}/${c.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
+  ]),
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
+];
+
+/** Every page in both languages, each listing its English, Arabic and x-default alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!site.url) return [];
-  const paths = [
-    ...staticPaths,
-    ...groups.flatMap((g) => [`/products/${g.slug}`, ...g.categories.map((c) => `/products/${g.slug}/${c.slug}`)]),
-  ];
-  return paths.flatMap((p) =>
-    routing.locales.map((locale) => ({
-      url: `${site.url}/${locale}${p}`,
-      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${site.url}/${l}${p}`])) },
-    })),
-  );
+  const lastModified = new Date();
+  return pages.flatMap(({ path, priority, changeFrequency }) => {
+    const languages = {
+      ...Object.fromEntries(routing.locales.map((l) => [l, `${site.url}/${l}${path}`])),
+      "x-default": `${site.url}/${routing.defaultLocale}${path}`,
+    };
+    return routing.locales.map((locale) => ({
+      url: `${site.url}/${locale}${path}`,
+      lastModified,
+      changeFrequency,
+      priority,
+      alternates: { languages },
+    }));
+  });
 }

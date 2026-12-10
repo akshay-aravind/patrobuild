@@ -9,7 +9,7 @@ import { pick } from "@/lib/l";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/about", pick(copy.about.label, locale), pick(copy.about.intro, locale));
+  return pageMeta(locale, "/about", pick(copy.meta.pages.about, locale), pick(copy.about.intro, locale));
 }
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
@@ -39,9 +39,9 @@ export default async function About({ params }: { params: Promise<{ locale: stri
           {blocks.map((b, i) => (
             <div key={i} className="grid-12 items-center gap-y-10">
               <div className={`col-span-12 lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
-                <div className={b.ratio}><Photo name={b.img} sizes="(min-width:1024px) 40vw, 100vw" /></div>
+                <div className={b.ratio}><Photo name={b.img} sizes="(min-width:1024px) 40vw, 100vw" parallax={6} /></div>
               </div>
-              <div className={`col-span-12 lg:col-span-6 ${i % 2 ? "lg:order-1" : "lg:col-start-7"}`}>
+              <div data-stagger className={`col-span-12 lg:col-span-6 ${i % 2 ? "lg:order-1" : "lg:col-start-7"}`}>
                 <h2 className="t-title mb-6">{pick(b.t, locale)}</h2>
                 <p className="t-lead muted max-w-xl">{pick(b.p, locale)}</p>
               </div>
@@ -53,7 +53,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       <section className="theme-graphite section pad">
         <div className="container-x">
           <p className="t-label mb-10 accent">{pick(a.principles, locale)}</p>
-          <ul className="grid border-t rule md:grid-cols-3 md:divide-x md:divide-[var(--line)] rtl:md:divide-x-reverse">
+          <ul data-stagger className="grid border-t rule md:grid-cols-3 md:divide-x md:divide-[var(--line)] rtl:md:divide-x-reverse">
             {a.pr.map((x, i) => (
               <li key={i} className="border-b rule py-8 md:border-b-0 md:px-8 md:py-10 md:first:ps-0">
                 <span className="t-label accent">0{i + 1}</span>

@@ -4,7 +4,8 @@ import type { ReactNode, ComponentProps } from "react";
 import TLink from "./TLink";
 
 type Variant = "solid" | "dark" | "outline" | "light";
-type Common = { variant?: Variant; children: ReactNode; className?: string; arrow?: boolean };
+/** magnetic: leans toward the mouse pointer (see MotionRoot). */
+type Common = { variant?: Variant; children: ReactNode; className?: string; arrow?: boolean; magnetic?: boolean };
 type AsLink = Common & { href: string } & Omit<ComponentProps<typeof TLink>, "href" | "children" | "className">;
 type AsButton = Common & { href?: undefined } & Omit<ComponentProps<"button">, "children" | "className">;
 
@@ -29,7 +30,8 @@ function Arrow() {
 
 /** Square-cornered action: an ink/orange wipe slides up on hover. */
 export default function Button(props: AsLink | AsButton) {
-  const { variant = "solid", children, className = "", arrow = true, ...rest } = props;
+  const { variant = "solid", children, className = "", arrow = true, magnetic, ...rest } = props;
+  const mag = magnetic ? { "data-magnetic": "" } : {};
   const v = variants[variant];
   const inner = (
     <>
@@ -42,23 +44,23 @@ export default function Button(props: AsLink | AsButton) {
   if (rest.href !== undefined) {
     const { href, ...linkRest } = rest as Omit<AsLink, keyof Common>;
     return (
-      <TLink href={href} className={cls} {...linkRest}>
+      <TLink href={href} className={cls} {...mag} {...linkRest}>
         {inner}
       </TLink>
     );
   }
   return (
-    <button className={cls} {...(rest as Omit<AsButton, keyof Common>)}>
+    <button className={cls} {...mag} {...(rest as Omit<AsButton, keyof Common>)}>
       {inner}
     </button>
   );
 }
 
 /** Plain anchor styled as a button: same-page hashes, mailto:, tel:, wa.me. */
-export function ExternalButton({ href, children, variant = "solid", className = "", arrow = true, ...rest }: Common & { href: string } & Omit<ComponentProps<"a">, "children" | "className" | "href">) {
+export function ExternalButton({ href, children, variant = "solid", className = "", arrow = true, magnetic, ...rest }: Common & { href: string } & Omit<ComponentProps<"a">, "children" | "className" | "href">) {
   const v = variants[variant];
   return (
-    <a href={href} className={`${base} ${v.cls} ${className}`} {...rest}>
+    <a href={href} className={`${base} ${v.cls} ${className}`} {...(magnetic ? { "data-magnetic": "" } : {})} {...rest}>
       <span aria-hidden className={`absolute inset-0 translate-y-full transition-transform duration-500 ease-[var(--ease-expo)] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0 ${v.wipe}`} />
       <span className="relative">{children}</span>
       {arrow && <span className="relative"><Arrow /></span>}

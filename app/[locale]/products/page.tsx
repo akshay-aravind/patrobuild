@@ -12,7 +12,7 @@ import { pick } from "@/lib/l";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/products", pick(copy.nav.products, locale), pick(copy.products.sub, locale));
+  return pageMeta(locale, "/products", pick(copy.meta.pages.products, locale), `${pick(copy.products.sub, locale)} ${pick(copy.meta.quoteTail, locale)}`);
 }
 
 /** Whole catalogue on one page: a sticky group index, then each group with its categories. */
@@ -25,7 +25,7 @@ export default async function Products({ params }: { params: Promise<{ locale: s
     <>
       <PageHero locale={locale} label={pick(p.label, locale)} lines={pick(p.title, locale)} accentLine={1} sub={pick(p.sub, locale)} image="warehouse" />
 
-      <nav aria-label={pick(p.index, locale)} className="theme-light section sticky top-16 z-40 border-b rule md:top-[4.5rem]">
+      <nav aria-label={pick(p.index, locale)} className="theme-light section sticky top-16 z-40 border-b rule transition-[top] duration-500 ease-[var(--ease-expo)] md:top-[4.5rem] [html[data-header=hidden]_&]:top-0">
         <ul className="container-x flex gap-1 overflow-x-auto py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {groups.map((g) => (
             <li key={g.slug} className="shrink-0">

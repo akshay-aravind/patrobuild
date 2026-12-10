@@ -25,8 +25,12 @@ export const copy = {
     secondary: l("Talk to Our Team", "تحدث مع فريقنا"),
     index: l("Browse by group", "تصفح حسب المجموعة"),
   },
+  band: ll(["Cement", "Steel", "Pipes", "Cables", "Tiles", "Paint", "Tools", "Safety", "HVAC", "Packaging"], ["أسمنت", "حديد", "مواسير", "كابلات", "بلاط", "دهانات", "أدوات", "سلامة", "تكييف", "تغليف"]),
   proposition: {
     label: l("What we do", "ما نقوم به"),
+    groups: l("Product groups", "مجموعات المنتجات"),
+    categories: l("Categories", "الفئات"),
+    caption2: l("Tools, timber and protective equipment.", "أدوات وأخشاب ومعدات وقاية."),
     title: ll(["More Than", "Materials."], ["أكثر من", "مجرد مواد."]),
     p1: l("PatroBuild supplies the materials, equipment and consumables that construction projects, infrastructure and industrial operations depend on.", "تورّد باترو بيلد المواد والمعدات والمستهلكات التي تعتمد عليها مشاريع البناء والبنية التحتية والعمليات الصناعية."),
     p2: l("One procurement destination replaces a long list of separate suppliers. Tell us what a project needs, and we help you source it.", "وجهة توريد واحدة تغني عن قائمة طويلة من الموردين المنفصلين. أخبرنا بما يحتاجه مشروعك ونساعدك في توفيره."),
@@ -137,6 +141,7 @@ export const copy = {
     catalogue: l("Catalogue", "الكتالوج"),
     contact: l("Contact", "التواصل"),
     rights: l("All rights reserved.", "جميع الحقوق محفوظة."),
+    partOf: l("Part of", "جزء من"),
     privacy: l("Privacy", "الخصوصية"),
     terms: l("Terms", "الشروط"),
   },
@@ -161,9 +166,18 @@ export const copy = {
     back: l("Browse products", "تصفح المنتجات"),
   },
   meta: {
-    title: "PatroBuild | Construction & Industrial Materials",
-    titleAr: "باترو بيلد | مواد البناء والمواد الصناعية",
-    description: "PatroBuild supplies construction materials, plumbing, electrical, finishing, tools, safety, HVAC and industrial supplies for contractors, developers, engineers and industrial teams. Request a quote.",
-    descriptionAr: "تورّد باترو بيلد مواد البناء ومستلزمات السباكة والكهرباء والتشطيبات والأدوات والسلامة والتكييف والمستلزمات الصناعية للمقاولين والمطورين والمهندسين والفرق الصناعية. اطلب عرض سعر.",
+    title: "PatroBuild | Construction & Industrial Supplies in UAE",
+    titleAr: "باترو بيلد | مواد البناء والمستلزمات الصناعية في الإمارات",
+    description: "PatroBuild supplies construction materials, plumbing, electrical, finishing, tools, safety, HVAC and industrial supplies to contractors, developers and industrial teams across the UAE. Request a quote.",
+    descriptionAr: "تورّد باترو بيلد مواد البناء ومستلزمات السباكة والكهرباء والتشطيبات والأدوات والسلامة والتكييف والمستلزمات الصناعية للمقاولين والمطورين والفرق الصناعية في الإمارات. اطلب عرض سعر.",
+    // Search titles: the "| PatroBuild" suffix is added by the layout template.
+    pages: {
+      about: l("About Us", "من نحن"),
+      products: l("Construction & Industrial Products Catalogue", "كتالوج مواد البناء والمنتجات الصناعية"),
+      industries: l("Industries We Supply", "القطاعات التي نوردها"),
+      contact: l("Contact Us & Request a Quote", "تواصل معنا واطلب عرض سعر"),
+    },
+    // Appended to group and category descriptions so every result names the place and the next step.
+    quoteTail: l("Request a quote from PatroBuild, Sharjah, UAE.", "اطلب عرض سعر من باترو بيلد، الشارقة، الإمارات."),
   },
 };
